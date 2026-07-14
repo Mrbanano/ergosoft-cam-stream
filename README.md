@@ -54,10 +54,19 @@ cambia la *spec* de la fuente. El edge reconecta solo si el stream se cae.
 scripts/test-local.sh
 ```
 
-**Desplegar a la Pi:**
+**Desplegar a la Pi (push por red, requiere WiFi estable):**
 ```bash
 PI_PASS=**** scripts/deploy-pi.sh mrbanano@192.168.1.130
 ```
+
+**Desplegar a la Pi (pull desde GitHub, reanudable — mejor con red mala).**
+Correr ESTO en la Pi (por SSH o con teclado/monitor):
+```bash
+cd /tmp && curl -C - -L --retry 30 --retry-delay 3 -o cs.tgz \
+  https://github.com/Mrbanano/ergosoft-cam-stream/releases/download/v0.1.0/cam-stream-deploy.tgz \
+  && tar xzf cs.tgz && sudo bash install-pi.sh
+```
+`curl -C -` retoma la descarga tras cada corte del enlace hasta completar el bundle.
 
 **Verificar el stream de la Pi desde el Mac:**
 ```bash
