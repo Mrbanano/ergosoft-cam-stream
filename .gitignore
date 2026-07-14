@@ -1,0 +1,4 @@
+# binarios mediamtx vendorizados (se bajan/cachean, no van a git)
+vendor/mediamtx-*
+vendor/*.log
+vendor/mediamtx

@@ -1,0 +1,15 @@
+# mediamtx — config de TEST LOCAL (Mac). Valida el MISMO patrón on-demand →
+# RTSP relay → cliente que usa la Pi, pero con una fuente sintética (testsrc)
+# en lugar de rpicam-vid (que solo existe en la Pi). Único cambio: el comando
+# hoja de la fuente. Todo lo demás (mediamtx, on-demand, RTSP, consumo por
+# ffprobe/OpenCV) es idéntico a producción.
+logLevel: info
+logDestinations: [stdout]
+
+rtspAddress: :8554
+
+paths:
+  cam:
+    runOnDemand: bash -c "ffmpeg -hide_banner -loglevel warning -re -f lavfi -i testsrc=size=1280x720:rate=15 -c:v libx264 -preset ultrafast -tune zerolatency -pix_fmt yuv420p -g 30 -f rtsp rtsp://localhost:8554/cam"
+    runOnDemandRestart: yes
+    runOnDemandCloseAfter: 10s

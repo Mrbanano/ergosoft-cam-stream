@@ -1,0 +1,17 @@
+[Unit]
+Description=Ergosoft cam-stream (mediamtx RTSP, Pi Camera v2.1)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=mrbanano
+SupplementaryGroups=video
+ExecStart=/usr/local/bin/mediamtx /usr/local/etc/mediamtx.yml
+Restart=always
+RestartSec=3
+# la captura nunca debe morir por presión de memoria de otros servicios
+OOMScoreAdjust=-500
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,18 @@
+# mediamtx — config de PRODUCCIÓN para la Raspberry Pi (Pi Camera v2.1 / IMX219).
+#
+# La Pi solo captura + codifica (encoder H.264 por HW) y sirve RTSP. Sin visión.
+# El pipeline de Ergosoft corre en el desktop, que consume este stream como
+# "cámara web de red":  EDGE_VIDEO_SOURCES=rtsp://<ip-pi>:8554/cam
+#
+# on-demand: rpicam-vid solo arranca cuando un cliente se conecta y se apaga
+# 10 s después del último. ffmpeg copia el H.264 (sin transcodificar) a mediamtx.
+logLevel: info
+logDestinations: [stdout]
+
+rtspAddress: :8554
+
+paths:
+  cam:
+    runOnDemand: bash -c "rpicam-vid -t 0 --inline --nopreview --codec h264 --width 1280 --height 720 --framerate 15 --bitrate 2500000 -o - | ffmpeg -hide_banner -loglevel warning -fflags nobuffer -f h264 -i - -c copy -f rtsp rtsp://localhost:8554/cam"
+    runOnDemandRestart: yes
+    runOnDemandCloseAfter: 10s
